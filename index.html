@@ -2,221 +2,360 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0e12">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Estudio DTF Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: taller de impresión, directo y práctico
-   IDEA: una hoja de film DTF sobre la mesa de luz
-   PICTURE: la propia imagen, grande, sobre el fondo elegido
-   COLOUR/TYPE: tinta negra, papel blanco, magenta de proceso como acento; Archivo
-   LAYOUT: lienzo grande a la izquierda, pasos numerados a la derecha; en móvil se apila */
-:root{--bg:#f4f3f0;--paper:#fff;--ink:#16161a;--mut:#6b6b74;--line:#e2e0db;--acc:#e6007e;--acc2:#00a3e0;--ok:#11875d;--warn:#c27a00;--bad:#d02b2b}
+/* VOICE: herramienta profesional de taller, calmada y segura
+   IDEA: mesa de luz oscura donde la hoja de film DTF es lo único iluminado
+   PICTURE: el diseño grande en el centro, con comparador antes/después
+   COLOUR/TYPE: grafito profundo, magenta de proceso como única acción principal; Inter
+   LAYOUT: lienzo + panel de pestañas a la derecha; en móvil lienzo arriba y pestañas debajo */
+:root{--bg:#0e0e12;--p1:#16161c;--p2:#1e1e26;--line:#2a2a34;--ink:#ededf2;--mut:#9696a3;--acc:#e6007e;--acc-h:#ff1a94;--cy:#22b8ef;--ok:#2fc58a;--warn:#f2a93b;--bad:#ff5d5d}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line);background:var(--paper);flex-wrap:wrap}
-header h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.01em}
-header h1 b{color:var(--acc)}
-header .pro{background:var(--ink);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px}
-header .sub{color:var(--mut);font-size:14px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px;padding:16px max(3vw,16px);align-items:start}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.stagebox{background:#1d1d22;border-radius:14px;overflow:hidden;position:sticky;top:12px}
-@media(max-width:900px){.stagebox{position:static}}
-.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:#26262c;color:#ddd;font-size:14px}
-.bar button{background:#34343c;color:#eee;border:0;border-radius:8px;min-height:36px;padding:0 10px;font:inherit;cursor:pointer}
-.bar button.on{background:var(--acc);color:#fff}
-.bar .sep{flex:1}
-.bar input[type=color]{width:36px;height:36px;border:0;padding:0;background:none;cursor:pointer}
-#zv{min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
-#stage{height:min(72vh,760px);overflow:auto;display:grid;place-items:center;padding:16px;position:relative}
-@media(max-width:900px){#stage{height:56vh}}
-#view{display:block;box-shadow:0 6px 30px #0006}
-.chk{background-color:#fff;background-image:linear-gradient(45deg,#ccc 25%,transparent 25%),linear-gradient(-45deg,#ccc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ccc 75%),linear-gradient(-45deg,transparent 75%,#ccc 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
-.chkd{background-color:#2a2a2f;background-image:linear-gradient(45deg,#3c3c43 25%,transparent 25%),linear-gradient(-45deg,#3c3c43 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#3c3c43 75%),linear-gradient(-45deg,transparent 75%,#3c3c43 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
-#drop{display:grid;place-items:center;text-align:center;color:#bbb;border:2px dashed #555;border-radius:14px;padding:40px 24px;cursor:pointer;max-width:460px}
-#drop strong{display:block;color:#fff;font-size:22px;margin-bottom:6px}
-#drop.hover{border-color:var(--acc);color:#fff}
-#cmpTag{position:absolute;top:12px;left:12px;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px}
-.info{display:flex;gap:14px;flex-wrap:wrap;padding:8px 12px;color:#aaa;font-size:13px;background:#26262c}
-.info b{color:#fff;font-weight:600}
-aside{display:grid;gap:12px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
-.card h2{font-size:17px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
-.card h2 span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;flex:none}
-.card p{margin:4px 0 10px;color:var(--mut);font-size:14px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.row>label{font-size:14px;color:var(--mut)}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
-.seg label{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px;cursor:pointer;line-height:1.3}
-.seg label b{display:block;font-size:14px}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label:has(input:checked){border-color:var(--acc);background:#fde8f3}
-.seg label:has(input:focus-visible){outline:3px solid var(--acc2)}
-button.b{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:600 15px Archivo,sans-serif;color:var(--ink);cursor:pointer}
-button.b:hover{border-color:var(--ink)}
-button.b.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
-button.b.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
-button.b.on{outline:3px solid var(--acc2);outline-offset:1px}
-button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-select,input[type=number]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:16px Archivo,sans-serif;background:var(--paper);color:var(--ink)}
-input[type=number]{width:96px}
-input[type=range]{flex:1;accent-color:var(--acc)}
-.val{font-variant-numeric:tabular-nums;font-size:14px;width:50px;text-align:right}
-.meter{border-radius:10px;padding:10px 12px;font-size:14px;background:#f1f0ec}
-.meter b{font-size:20px}
-.meter.ok{background:#e3f5ec;color:var(--ok)}.meter.warn{background:#fff3dc;color:var(--warn)}.meter.bad{background:#fde6e6;color:var(--bad)}
-.tog{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:8px 0;cursor:pointer}
-.tog input{width:20px;height:20px;accent-color:var(--acc);margin-top:1px;flex:none}
-.det{font-size:14px;background:#f1f0ec;border-radius:10px;padding:8px 12px}
-.det b{font-variant-numeric:tabular-nums}
-#busy{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:9}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* barra superior */
+.top{display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.01em;margin-right:auto}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),#7a2cff);display:grid;place-items:center}
+.logo i svg{width:16px;height:16px;stroke:#fff}
+.logo small{font-size:11px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:5px;padding:0 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--p2);font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:#3b3b48;background:#24242e}
+.btn.ghost{background:none;border-color:transparent}
+.btn.ghost:hover:not(:disabled){background:var(--p2)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover:not(:disabled){background:var(--acc-h)}
+.btn.big{min-height:52px;font-size:16px;border-radius:12px;width:100%}
+.btn.icon{width:40px;padding:0}
+.btn.on{border-color:var(--cy);color:var(--cy)}
+@media(max-width:600px){.top .lbl{display:none}.top .btn{padding:0 11px}}
+
+/* área principal */
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100vh - 61px);height:calc(100dvh - 61px)}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);height:auto}}
+.stage{position:relative;display:flex;flex-direction:column;min-height:0;background:radial-gradient(circle at 50% 40%,#1a1a22,#0b0b0e 70%)}
+@media(max-width:900px){.stage{height:58vh;height:58dvh}}
+#scroll{flex:1;overflow:auto;display:grid;place-items:center;padding:24px;position:relative}
+#wrap{position:relative;box-shadow:0 20px 60px #000a;border-radius:4px;overflow:hidden;touch-action:pan-x pan-y}
+#wrap canvas{display:block;width:100%;height:100%}
+#orig{position:absolute;inset:0;pointer-events:none}
+#handle{position:absolute;top:0;bottom:0;width:0;pointer-events:none}
+#handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 8px #000a}
+#handle b{position:absolute;top:50%;left:-18px;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 4px 14px #0008;font-size:14px}
+.tag{position:absolute;top:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;background:#000b;color:#fff;pointer-events:none}
+.chk{background-color:#fff;background-image:conic-gradient(#d6d6d6 25%,#fff 0 50%,#d6d6d6 0 75%,#fff 0);background-size:20px 20px}
+.chkd{background-color:#26262c;background-image:conic-gradient(#33333b 25%,#26262c 0 50%,#33333b 0 75%,#26262c 0);background-size:20px 20px}
+
+/* subir */
+#empty{flex:1;display:grid;place-items:center;padding:24px}
+.drop{width:min(520px,100%);border:2px dashed #3a3a46;border-radius:20px;padding:40px 24px;text-align:center;background:#14141a;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.hover{border-color:var(--acc);background:#1a1420}
+.drop .ic{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;background:#e6007e22;display:grid;place-items:center;color:var(--acc)}
+.drop .ic svg{width:30px;height:30px}
+.drop h2{margin:0 0 6px;font-size:clamp(22px,3vw,28px);letter-spacing:-.02em}
+.drop p{margin:0 0 20px;color:var(--mut)}
+.drop .btn{min-width:220px}
+.feats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:var(--mut);font-size:13px}
+.feats span{display:flex;gap:6px;align-items:center}
+.feats svg{width:15px;height:15px;color:var(--ok)}
+
+/* barras flotantes del lienzo */
+.float{position:absolute;display:flex;gap:6px;align-items:center;background:#16161ce6;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:5px;z-index:2}
+.fl-bg{left:12px;bottom:12px}
+.fl-z{right:12px;bottom:12px}
+.fl-c{left:50%;top:12px;transform:translateX(-50%)}
+.sw{width:28px;height:28px;border-radius:8px;border:2px solid transparent;padding:0}
+.sw.on{border-color:var(--cy)}
+.sw input{opacity:0;width:100%;height:100%;cursor:pointer}
+.float .btn{min-height:32px;padding:0 10px;font-size:13px;border-radius:8px;background:none;border-color:transparent}
+.float .btn:hover:not(:disabled){background:var(--p2)}
+.float .btn.on{background:#22b8ef22;color:var(--cy)}
+#zv{font-size:12px;color:var(--mut);min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.fl-c .lbl{display:none}.fl-c{left:12px;transform:none}.fl-z{top:12px;bottom:auto}#zv{display:none}#qual{bottom:58px;font-size:12px}}
+
+/* aviso de calidad */
+#qual{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#2a1c0c;border:1px solid #6b4a17;color:#ffd79a;border-radius:12px;padding:8px 8px 8px 14px;font-size:13px;z-index:2;width:max-content;max-width:calc(100% - 24px)}
+#qual.bad{background:#2c1214;border-color:#7a2a2e;color:#ffb4b4}
+#qual .btn{min-height:32px;font-size:13px;background:#ffffff14;border-color:transparent}
+
+/* procesando */
+#busy{position:absolute;inset:0;background:#0b0b0ecc;backdrop-filter:blur(3px);display:none;place-items:center;z-index:4}
 #busy.show{display:grid}
-#busy .box{background:var(--paper);border-radius:14px;padding:22px;width:min(420px,90vw)}
-#busy .prog{height:10px;background:#eee;border-radius:5px;overflow:hidden;margin:12px 0 6px}
-#busy .prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-#busy small{color:var(--mut)}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;max-width:90vw;display:none;z-index:10}
-.hint{font-size:13px;color:var(--mut)}
+#busy .box{width:min(360px,86%);text-align:center}
+.spin{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;border:3px solid #ffffff22;border-top-color:var(--acc);animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+#busyT{font-weight:700;font-size:16px}
+.prog{height:6px;background:#ffffff1a;border-radius:3px;overflow:hidden;margin:12px 0 6px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#a33bff);transition:width .25s}
+#busyS{color:var(--mut);font-size:13px}
+
+/* panel */
+.panel{background:var(--p1);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+@media(max-width:900px){.panel{border-left:0;border-top:1px solid var(--line)}}
+.stats{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chip{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--p2);color:var(--mut);white-space:nowrap}
+.chip.ok{background:#2fc58a1f;color:var(--ok)}.chip.warn{background:#f2a93b1f;color:var(--warn)}.chip.bad{background:#ff5d5d1f;color:var(--bad)}
+.hero{padding:16px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.hero small{color:var(--mut);font-size:12.5px;text-align:center}
+.tabs{display:flex;gap:2px;padding:8px 10px 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 0 auto;min-width:64px;padding:8px 6px 10px;border:0;background:none;color:var(--mut);font-size:12px;font-weight:600;border-bottom:2px solid transparent}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.panes{flex:1;overflow:auto;padding:16px;display:grid;align-content:start;gap:16px}
+.pane{display:grid;gap:12px}
+.sec{display:grid;gap:10px}
+.sec h3{margin:0;font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.01em}
+.sec p,.hint{margin:0;color:var(--mut);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--p2);text-align:left;font-size:12.5px;color:var(--mut)}
+.opt b{color:var(--ink);font-size:14px;font-weight:600}
+.opt:hover:not(:disabled){border-color:#3b3b48}
+.opt.on{border-color:var(--acc);background:#e6007e14}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+.sl output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;min-width:42px;text-align:right}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+select,input[type=number]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:16px Inter,sans-serif;background:var(--p2);color:var(--ink);width:100%}
+.tog{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--acc);margin-top:2px;flex:none}
+.box{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:var(--mut)}
+.box b{color:var(--ink)}
+.box.ok{border-color:#2fc58a55}.box.warn{border-color:#f2a93b55}.box.bad{border-color:#ff5d5d55}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.pre{border:1px solid var(--line);background:var(--p2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.pre.on{border-color:var(--acc);color:var(--ink)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.cl{position:relative;display:flex;flex-direction:column;gap:5px;align-items:stretch;padding:5px;border-radius:12px;border:1px solid var(--line);background:var(--p2);font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cl i{display:block;height:44px;border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff22}
+.cl:hover:not(:disabled){border-color:var(--acc)}
+.cl.off i{background-image:linear-gradient(135deg,transparent 46%,var(--bad) 46% 54%,transparent 54%),conic-gradient(#d6d6d6 25%,#fff 0 50%,#d6d6d6 0 75%,#fff 0)!important;background-size:auto,12px 12px}
+.cl.off{color:var(--bad)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.size{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.size span{color:var(--mut);font-size:13px}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#f2f2f5;color:#111;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:500;max-width:min(520px,92vw);display:none;z-index:20;box-shadow:0 10px 30px #0008}
 </style>
 </head>
 <body>
-<header>
-  <h1>Estudio <b>DTF</b></h1><span class="pro">PRO</span>
-  <span class="sub">Mejora la imagen, quita el fondo, corrige semitransparencias y exporta en PNG o PDF a 300 ppp.</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 1.5-1.5M19 8l1.5-1.5M20 13h2M4 20 15 9M11 4V2M13 11l-2-2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M18 3 9 12M14 7l3 3M8 13c-2 0-4 2-4 4s-1 3-2 3c3 1 7 0 8-3 .5-1.5 0-3-2-4z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-cmp" viewBox="0 0 24 24"><path d="M12 3v18M5 6h4v12H5zM15 6h4v12h-4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="logo"><i><svg class="i"><use href="#i-layers"/></svg></i>Estudio DTF <small>PRO</small></div>
+  <button class="btn ghost" id="undoBtn" disabled title="Deshacer"><svg class="i"><use href="#i-undo"/></svg><span class="lbl">Deshacer</span></button>
+  <button class="btn" id="newBtn" disabled><svg class="i"><use href="#i-img"/></svg><span class="lbl">Nueva imagen</span></button>
+  <button class="btn pri" id="dlTop" disabled><svg class="i"><use href="#i-dl"/></svg><span class="lbl">Descargar</span></button>
 </header>
 
-<main>
-  <section class="stagebox">
-    <div class="bar">
-      <span>Fondo:</span>
-      <button data-bg="chk" class="on" title="Transparente claro">Claro</button>
-      <button data-bg="chkd" title="Transparente oscuro">Oscuro</button>
-      <button data-bg="#ffffff">Blanco</button>
-      <button data-bg="#000000">Negro</button>
-      <button data-bg="#8a8a8a">Gris</button>
-      <input type="color" id="bgColor" value="#c8102e" title="Color de camiseta">
-      <span class="sep"></span>
-      <button id="hlBtn" title="Marca en magenta los píxeles semitransparentes">Resaltado</button>
-      <button id="cmpBtn" title="Mantén pulsado para ver el original">Antes/Después</button>
-      <button id="zOut" title="Alejar">−</button>
-      <span id="zv">—</span>
-      <button id="zIn" title="Acercar">+</button>
-      <button id="zFit">Ajustar</button>
-    </div>
-    <div id="stage">
-      <label id="drop" for="file">
-        <span><strong>Suelta aquí tu imagen</strong>o toca para elegirla (PNG, JPG, WEBP)</span>
+<div class="app">
+  <section class="stage">
+    <div id="empty">
+      <label class="drop" id="drop" for="file">
+        <div class="ic"><svg class="i"><use href="#i-up"/></svg></div>
+        <h2>Sube tu diseño</h2>
+        <p>Arrástralo aquí, pégalo con Ctrl+V o elígelo desde tu galería.</p>
+        <span class="btn pri big" style="width:auto;display:inline-flex"><svg class="i"><use href="#i-up"/></svg>Elegir imagen</span>
+        <div class="feats">
+          <span><svg class="i"><use href="#i-check"/></svg>Quita fondos con IA</span>
+          <span><svg class="i"><use href="#i-check"/></svg>Mejora hasta ×4</span>
+          <span><svg class="i"><use href="#i-check"/></svg>Listo para DTF a 300 ppp</span>
+        </div>
       </label>
-      <canvas id="view" class="chk" hidden></canvas>
-      <span id="cmpTag" hidden>Original</span>
+      <input type="file" id="file" accept="image/*" hidden>
     </div>
-    <div class="info" id="info">Sube una imagen para comenzar.</div>
+
+    <div id="work" hidden style="display:contents">
+      <div class="float fl-c">
+        <button class="btn" id="cmpBtn" title="Comparar con el original"><svg class="i"><use href="#i-cmp"/></svg><span class="lbl">Antes / Después</span></button>
+        <button class="btn" id="hlBtn" title="Marca en magenta los píxeles semitransparentes"><svg class="i"><use href="#i-eye"/></svg><span class="lbl">Semitransparencias</span></button>
+      </div>
+      <div id="scroll">
+        <div id="wrap" class="chk">
+          <canvas id="view"></canvas>
+          <canvas id="orig" hidden></canvas>
+          <div id="handle" hidden><b>⇆</b></div>
+          <span class="tag" id="tagA" hidden style="left:10px">Antes</span>
+          <span class="tag" id="tagB" hidden style="right:10px">Después</span>
+        </div>
+      </div>
+      <div id="qual" hidden><span id="qualT"></span><button class="btn" id="qualBtn">Mejorar calidad</button></div>
+      <div class="float fl-bg" role="group" aria-label="Fondo de vista previa">
+        <button class="sw chk on" data-bg="chk" title="Transparente claro"></button>
+        <button class="sw chkd" data-bg="chkd" title="Transparente oscuro"></button>
+        <button class="sw" data-bg="#ffffff" style="background:#fff" title="Blanco"></button>
+        <button class="sw" data-bg="#000000" style="background:#000;border-color:#444" title="Negro"></button>
+        <button class="sw" data-bg="#8a8a8a" style="background:#8a8a8a" title="Gris"></button>
+        <label class="sw" id="swC" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)" title="Color de camiseta"><input type="color" id="bgColor" value="#c8102e"></label>
+      </div>
+      <div class="float fl-z">
+        <button class="btn icon" id="zOut" title="Alejar"><svg class="i"><use href="#i-minus"/></svg></button>
+        <span id="zv">100%</span>
+        <button class="btn icon" id="zIn" title="Acercar"><svg class="i"><use href="#i-plus"/></svg></button>
+        <button class="btn icon" id="zFit" title="Ajustar a la pantalla"><svg class="i"><use href="#i-fit"/></svg></button>
+      </div>
+    </div>
+
+    <div id="busy"><div class="box" style="background:none;border:0;padding:0;color:var(--ink)"><div class="spin"></div><div id="busyT">Procesando…</div><div class="prog"><i id="busyP"></i></div><div id="busyS"></div></div></div>
   </section>
 
-  <aside>
-    <div class="card">
-      <h2><span>1</span>Imagen</h2>
-      <div class="row">
-        <input type="file" id="file" accept="image/*" hidden>
-        <button class="b pri" id="openBtn">Abrir imagen</button>
-        <button class="b" id="undoBtn" disabled>Deshacer</button>
-        <button class="b" id="resetBtn" disabled>Restaurar cambios</button>
-      </div>
-      <div class="det" id="det">Resolución detectada: — esperando archivo</div>
+  <aside class="panel">
+    <div class="stats" id="stats"><span class="chip">Sin imagen</span></div>
+    <div class="hero">
+      <button class="btn pri big" id="autoDtf" disabled><svg class="i"><use href="#i-wand"/></svg>Preparar para DTF</button>
+      <small>Un clic: quita el fondo con IA y limpia los bordes semitransparentes.</small>
     </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="fondo"><svg class="i"><use href="#i-layers"/></svg>Fondo</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="calidad"><svg class="i"><use href="#i-spark"/></svg>Calidad</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="dtf"><svg class="i"><use href="#i-eye"/></svg>Bordes</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="retoque"><svg class="i"><use href="#i-brush"/></svg>Retoque</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="exportar"><svg class="i"><use href="#i-dl"/></svg>Exportar</button>
+    </nav>
+    <div class="panes">
+      <!-- FONDO -->
+      <div class="pane" data-pane="fondo">
+        <div class="sec">
+          <h3>Colores de tu imagen · toca uno para borrarlo</h3>
+          <div class="pal" id="pal"></div>
+          <div class="seg2">
+            <button class="opt on" data-scope="all"><b>En toda la imagen</b>Borra ese color en todas partes</button>
+            <button class="opt" data-scope="edge"><b>Solo el fondo</b>Solo lo que toca los bordes</button>
+          </div>
+          <div class="sl"><label for="tol">Tolerancia</label><input type="range" id="tol" min="1" max="100" value="22"><output id="tolV">22</output></div>
+          <p class="hint">Vuelve a tocar un color borrado para recuperarlo. Sube la tolerancia si quedan restos del color.</p>
+        </div>
+        <div class="sec">
+          <h3>Con inteligencia artificial</h3>
+          <button class="btn pri" id="rmBtn" disabled><svg class="i"><use href="#i-spark"/></svg>Quitar fondo con IA</button>
+          <select id="bgModel" aria-label="Calidad del modelo">
+            <option value="isnet_fp16">Calidad estándar · recomendado (~80 MB)</option>
+            <option value="isnet">Máxima calidad (~170 MB)</option>
+            <option value="isnet_quint8">Rápido (~40 MB)</option>
+          </select>
+          <p>Ideal para fotos y personajes. La primera vez descarga el modelo.</p>
+        </div>
+        <div class="sec">
+          <h3>Por color (logos y fondos lisos)</h3>
+          <div class="grid2">
+            <button class="opt" id="cornersBtn" disabled><b>Fondo liso</b>Borra el color de los bordes</button>
+            <button class="opt" id="pickBtn" disabled><b>Tocar color</b>Toca el color a borrar</button>
+            <button class="opt" id="holesBtn" disabled><b>Limpiar huecos</b>Dentro de O, A, entre letras</button>
+            <button class="opt" id="blackBtn" disabled><b>Quitar negro</b>Para camiseta negra</button>
+          </div>
+          <details>
+            <summary class="hint" style="cursor:pointer">Ajustes avanzados</summary>
+            <div class="sec" style="margin-top:10px">
+              <div class="sl"><label for="holeMax">Hueco máximo</label><input type="range" id="holeMax" min="0.1" max="5" step="0.1" value="1"><output id="holeMaxV">1%</output></div>
+              <div class="sl"><label for="holeThick">Grosor mínimo</label><input type="range" id="holeThick" min="2" max="40" value="12"><output id="holeThickV">12</output></div>
+              <label class="tog"><input type="checkbox" id="global">“Tocar color” borra ese color en toda la imagen</label>
+            </div>
+          </details>
+        </div>
+      </div>
 
-    <div class="card">
-      <h2><span>2</span>Mejorar calidad</h2>
-      <p>Amplía imágenes pequeñas o borrosas. La IA da mejor resultado; la primera vez descarga el modelo.</p>
-      <div class="row">
-        <select id="upMode" aria-label="Método">
-          <option value="ai2">IA ×2 (fotos y dibujos limpios)</option>
-          <option value="ai4">IA ×4 (fotos de WhatsApp / comprimidas)</option>
-          <option value="c2">Rápido ×2 (sin IA)</option>
-          <option value="c4">Rápido ×4 (sin IA)</option>
-        </select>
-        <button class="b acc" id="upBtn" disabled>Ampliar</button>
+      <!-- CALIDAD -->
+      <div class="pane" data-pane="calidad" hidden>
+        <div class="box" id="qBox">—</div>
+        <div class="sec">
+          <h3>Ampliar y mejorar</h3>
+          <div class="grid2">
+            <button class="opt on" data-up="ai2"><b>IA ×2</b>Imágenes limpias</button>
+            <button class="opt" data-up="ai4"><b>IA ×4</b>Fotos de WhatsApp</button>
+            <button class="opt" data-up="c2"><b>Rápido ×2</b>Sin IA, instantáneo</button>
+            <button class="opt" data-up="c4"><b>Rápido ×4</b>Sin IA, instantáneo</button>
+          </div>
+          <button class="btn pri" id="upBtn" disabled><svg class="i"><use href="#i-spark"/></svg>Ampliar imagen</button>
+          <p>Amplía antes de quitar el fondo para conseguir bordes más limpios.</p>
+        </div>
+        <div class="sec">
+          <h3>Color</h3>
+          <div class="sl"><label for="sat">Intensidad</label><input type="range" id="sat" min="0.5" max="2" step="0.05" value="1"><output id="satV">1.00</output></div>
+          <div class="grid2">
+            <button class="btn" id="satBtn" disabled>Aplicar intensidad</button>
+            <button class="btn" id="autoBtn" disabled>Auto color</button>
+          </div>
+          <button class="btn" id="sharpBtn" disabled>Dar nitidez</button>
+        </div>
       </div>
-      <div class="row"><label for="sat">Intensidad de color</label><input type="range" id="sat" min="0.5" max="2" step="0.05" value="1"><span class="val" id="satV">1.00</span></div>
-      <div class="row">
-        <button class="b" id="satBtn" disabled>Aplicar intensidad</button>
-        <button class="b" id="autoBtn" disabled>Auto color</button>
-        <button class="b" id="sharpBtn" disabled>Nitidez</button>
-      </div>
-    </div>
 
-    <div class="card">
-      <h2><span>3</span>Quitar fondo</h2>
-      <p>Automático con IA, o por color para logos y fondos lisos.</p>
-      <div class="row">
-        <select id="bgModel" aria-label="Calidad del modelo">
-          <option value="isnet_fp16">IA estándar (~80 MB)</option>
-          <option value="isnet">IA máxima calidad (~170 MB)</option>
-          <option value="isnet_quint8">IA rápida (~40 MB)</option>
-        </select>
-        <button class="b acc" id="rmBtn" disabled>Quitar fondo</button>
+      <!-- BORDES / SEMITRANSPARENCIAS -->
+      <div class="pane" data-pane="dtf" hidden>
+        <div class="box" id="semi">—</div>
+        <p class="hint">El DTF imprime mal los píxeles a medio transparentar: salen pálidos o con halo de tinta blanca.</p>
+        <div class="seg" role="radiogroup" aria-label="Estilo de corrección">
+          <button class="opt on" data-sty="mod"><b>Moderado</b>Recomendado</button>
+          <button class="opt" data-sty="agr"><b>Agresivo</b>Corte al 50%</button>
+          <button class="opt" data-sty="ht"><b>Semitono</b>En puntos</button>
+        </div>
+        <div class="sl" id="sensRow"><label for="sens">Sensibilidad</label><input type="range" id="sens" min="1" max="99" value="25"><output id="sensV">25</output></div>
+        <div class="sl" id="dotRow" hidden><label for="dot">Tamaño de punto</label><input type="range" id="dot" min="3" max="24" value="8"><output id="dotV">8 px</output></div>
+        <p class="hint" id="styHint"></p>
+        <button class="btn pri" id="semiBtn" disabled><svg class="i"><use href="#i-check"/></svg>Aplicar corrección</button>
       </div>
-      <div class="row">
-        <button class="b" id="cornersBtn" disabled>Borrar fondo liso</button>
-        <button class="b" id="pickBtn" disabled>Borrar color (toca)</button>
-      </div>
-      <div class="row">
-        <button class="b" id="holesBtn" disabled>Limpiar huecos cerrados</button>
-        <button class="b" id="blackBtn" disabled>Quitar negro (camiseta negra)</button>
-      </div>
-      <div class="row"><label for="tol">Tolerancia</label><input type="range" id="tol" min="1" max="100" value="22"><span class="val" id="tolV">22</span></div>
-      <div class="row"><label for="holeMax">Hueco máximo</label><input type="range" id="holeMax" min="0.1" max="5" step="0.1" value="1"><span class="val" id="holeMaxV">1%</span></div>
-      <div class="row"><label for="holeThick">Grosor mínimo del hueco</label><input type="range" id="holeThick" min="2" max="40" value="12"><span class="val" id="holeThickV">12</span></div>
-      <label class="tog"><input type="checkbox" id="global"> “Borrar color” en toda la imagen, no solo la zona tocada</label>
-      <p class="hint">“Limpiar huecos” borra el fondo que quedó encerrado (dentro de la O, entre letras) sin tocar zonas grandes como el pelo ni trazos finos del dibujo. Si respeta demasiado, baja el grosor mínimo; si borra sombras, súbelo.</p>
-    </div>
 
-    <div class="card">
-      <h2><span>4</span>Retocar a mano</h2>
-      <div class="row">
-        <button class="b" id="eraseBtn" disabled>Borrador</button>
-        <button class="b" id="restoreBtn" disabled>Recuperar</button>
+      <!-- RETOQUE -->
+      <div class="pane" data-pane="retoque" hidden>
+        <p class="hint">Pinta sobre la imagen para borrar restos o recuperar partes que la IA quitó de más.</p>
+        <div class="grid2">
+          <button class="opt" id="eraseBtn" disabled><b>Borrador</b>Quita zonas</button>
+          <button class="opt" id="restoreBtn" disabled><b>Recuperar</b>Devuelve zonas</button>
+        </div>
+        <div class="sl"><label for="brush">Tamaño</label><input type="range" id="brush" min="2" max="200" value="30"><output id="brushV">30</output></div>
+        <button class="btn" id="resetBtn" disabled>Restaurar imagen original</button>
       </div>
-      <div class="row"><label for="brush">Tamaño</label><input type="range" id="brush" min="2" max="200" value="30"><span class="val" id="brushV">30</span></div>
-    </div>
 
-    <div class="card">
-      <h2><span>5</span>Semitransparencias</h2>
-      <p>El DTF imprime mal los píxeles a medio transparentar: salen pálidos o con un halo de tinta blanca. Corrígelos antes de exportar.</p>
-      <div class="det" id="semi">—</div>
-      <div class="seg" role="radiogroup" aria-label="Estilo de corrección">
-        <label><input type="radio" name="sty" value="mod" checked><b>Moderado</b>Recomendado. Corte ajustable.</label>
-        <label><input type="radio" name="sty" value="agr"><b>Agresivo</b>Bordes duros, corta al 50%.</label>
-        <label><input type="radio" name="sty" value="ht"><b>Semitono</b>Degradados en puntos.</label>
+      <!-- EXPORTAR -->
+      <div class="pane" data-pane="exportar" hidden>
+        <div class="sec">
+          <h3>Tamaño de impresión</h3>
+          <div class="presets" id="presets">
+            <button class="pre" data-cm="9">Pecho 9 cm</button>
+            <button class="pre" data-cm="7">Manga 7 cm</button>
+            <button class="pre" data-cm="20">Niño 20 cm</button>
+            <button class="pre on" data-cm="25">Frente 25 cm</button>
+            <button class="pre" data-cm="30">Espalda 30 cm</button>
+          </div>
+          <div class="size"><input type="number" id="wcm" value="25" min="1" max="200" step="0.5" aria-label="Ancho en cm"><span>cm de ancho</span></div>
+          <div class="box" id="meter">—</div>
+        </div>
+        <div class="sec">
+          <h3>Acabado</h3>
+          <div class="sl"><label for="choke">Contraer borde</label><input type="range" id="choke" min="0" max="4" value="1"><output id="chokeV">1 px</output></div>
+          <label class="tog"><input type="checkbox" id="trim" checked>Recortar el espacio vacío alrededor</label>
+          <label class="tog"><input type="checkbox" id="exact" checked>Escalar al tamaño exacto a 300 ppp</label>
+        </div>
+        <button class="btn pri big" id="expBtn" disabled><svg class="i"><use href="#i-dl"/></svg>Descargar PNG</button>
+        <button class="btn" id="pdfBtn" disabled>Descargar PDF sin fondo</button>
+        <div class="box" id="det">—</div>
       </div>
-      <div class="row" id="sensRow"><label for="sens">Sensibilidad</label><input type="range" id="sens" min="1" max="99" value="25"><span class="val" id="sensV">25</span></div>
-      <div class="row" id="dotRow" hidden><label for="dot">Tamaño de punto</label><input type="range" id="dot" min="3" max="24" value="8"><span class="val" id="dotV">8 px</span></div>
-      <p class="hint" id="styHint">Menos sensibilidad = más suave (conserva más borde). Más = más agresivo (borra más).</p>
-      <div class="row"><button class="b acc" id="semiBtn" disabled>Aplicar corrección</button></div>
-    </div>
-
-    <div class="card">
-      <h2><span>6</span>Exportar</h2>
-      <div class="row"><label for="wcm">Ancho de impresión</label><input type="number" id="wcm" value="25" min="1" max="200" step="0.5"><label>cm</label></div>
-      <div class="meter" id="meter">Abre una imagen para ver la resolución.</div>
-      <div class="row"><label for="choke">Contraer borde</label><input type="range" id="choke" min="0" max="4" value="1"><span class="val" id="chokeV">1 px</span></div>
-      <label class="tog"><input type="checkbox" id="trim" checked> Recortar el espacio vacío alrededor</label>
-      <label class="tog"><input type="checkbox" id="exact" checked> Escalar al tamaño exacto a 300 ppp</label>
-      <div class="row">
-        <button class="b pri" id="expBtn" disabled>Descargar PNG</button>
-        <button class="b" id="pdfBtn" disabled>Descargar PDF (sin fondo)</button>
-      </div>
-      <div class="row"><button class="b" id="newBtn" disabled>Reiniciar y cargar otra imagen</button></div>
-      <p class="hint">Orden recomendado: ampliar → quitar fondo → corregir semitransparencias → exportar.</p>
     </div>
   </aside>
-</main>
-
-<div id="busy"><div class="box"><b id="busyT">Procesando…</b><div class="prog"><i id="busyP"></i></div><small id="busyS"></small></div></div>
+</div>
 <div id="toast"></div>
 
 <script>
@@ -225,9 +364,10 @@ const IMGLY = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm
 const HF = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
 const MAXSIDE = 8000;
 const $ = id => document.getElementById(id);
-const view = $('view'), vctx = view.getContext('2d');
+const view = $('view'), vctx = view.getContext('2d'), origC = $('orig'), wrap = $('wrap');
 let W = 0, H = 0, base = null, baseData = null, mask = null, orig = null, origComp = null, name = 'diseno';
-let hist = [], tool = 'none', zoom = 'fit', upPipes = {}, highlight = false, comparing = false, lastBg = null;
+let srcAlpha = null, srcW = 0, srcH = 0, palette = [], scope = 'all';
+let hist = [], tool = 'none', zoom = 'fit', upPipes = {}, highlight = false, comparing = false, cmpX = 0.5, lastBg = null, upMode = 'ai2', style = 'mod', bgRemoved = false;
 
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const ctx2 = c => c.getContext('2d', { willReadFrequently: true });
@@ -236,6 +376,14 @@ function toast(msg, ms = 4500) { const t = $('toast'); t.textContent = msg; t.st
 function busy(on, title, sub) { $('busy').classList.toggle('show', on); if (title) $('busyT').textContent = title; $('busyS').textContent = sub || ''; prog(0); }
 function prog(f, sub) { $('busyP').style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; if (sub) $('busyS').textContent = sub; }
 async function job(title, fn) { busy(true, title); await tick(); try { await fn(); } catch (e) { console.error(e); toast('Error: ' + e.message); } busy(false); }
+
+/* ---------- pestañas ---------- */
+function showTab(t) {
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  document.querySelectorAll('.pane').forEach(p => p.hidden = p.dataset.pane !== t);
+  if (tool !== 'none' && t !== 'retoque' && !(t === 'fondo' && tool === 'pick')) setTool('none');
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
 /* ---------- DPI del archivo ---------- */
 async function readDpi(file) {
@@ -256,7 +404,6 @@ async function readDpi(file) {
 }
 
 /* ---------- carga ---------- */
-$('openBtn').onclick = () => $('file').click();
 $('newBtn').onclick = () => { $('file').value = ''; $('file').click(); };
 $('file').onchange = e => e.target.files[0] && load(e.target.files[0]);
 const drop = $('drop');
@@ -268,57 +415,49 @@ document.addEventListener('paste', e => { const it = [...(e.clipboardData?.items
 async function load(file) {
   try {
     name = (file.name || 'diseno').replace(/\.[^.]+$/, '') || 'diseno';
-    const dpi = await readDpi(file);
-    const bmp = await createImageBitmap(file);
-    const ow = bmp.width, oh = bmp.height;
+    const dpi = await readDpi(file), bmp = await createImageBitmap(file), ow = bmp.width, oh = bmp.height;
     let w = ow, h = oh, s = Math.min(1, MAXSIDE / Math.max(w, h));
     w = Math.round(w * s); h = Math.round(h * s);
     const c = mk(w, h), x = ctx2(c); x.drawImage(bmp, 0, 0, w, h);
     const id = x.getImageData(0, 0, w, h), d = id.data, m = new Uint8ClampedArray(w * h);
     for (let i = 0; i < m.length; i++) { m[i] = d[i*4+3]; d[i*4+3] = 255; }
     x.putImageData(id, 0, 0);
-    hist = []; orig = { base: c, mask: m.slice() }; lastBg = null;
-    setImage(c, m);
-    origComp = mk(w, h); ctx2(origComp).drawImage(view, 0, 0);
-    drop.hidden = true; view.hidden = false;
-    document.querySelectorAll('aside button').forEach(b => b.disabled = false);
+    hist = []; orig = { base: c, mask: m.slice() }; lastBg = null; bgRemoved = false; comparing = false;
+    origComp = mk(w, h); ctx2(origComp).drawImage(bmp, 0, 0, w, h);
+    srcAlpha = m.slice(); srcW = w; srcH = h;
+    $('empty').hidden = true; $('work').hidden = false;
+    setImage(c, m); buildPalette();
+    document.querySelectorAll('.panel button, .top button').forEach(b => b.disabled = false);
     $('undoBtn').disabled = true;
-    $('det').innerHTML = `Resolución detectada: <b>${ow}×${oh} px</b> · <b>${dpi ? dpi + ' ppp' : 'sin dato de ppp'}</b> <span class="hint">(los ppp del archivo son informativos: cambiarlos no mejora la calidad)</span>`;
-    zoom = 'fit'; applyZoom();
+    $('det').innerHTML = `Archivo original: <b>${ow}×${oh} px</b> · <b>${dpi ? dpi + ' ppp' : 'sin dato de ppp'}</b>. Los ppp guardados en el archivo son informativos; lo que cuenta son los píxeles.`;
+    zoom = 'fit'; applyZoom(); setCmp(false);
     if (s < 1) toast('La imagen era muy grande y se redujo a ' + w + '×' + h + ' px.');
   } catch (err) { toast('No se pudo abrir la imagen: ' + err.message); }
 }
 function setImage(c, m) {
   base = c; W = c.width; H = c.height; mask = m;
   baseData = ctx2(c).getImageData(0, 0, W, H);
+  if (srcAlpha && (srcW !== W || srcH !== H)) { srcAlpha = binarizeIfBinary(srcAlpha, readMask(stepScale(maskCanvas(srcAlpha, srcW, srcH), W, H))); srcW = W; srcH = H; }
   if (view.width !== W || view.height !== H) { view.width = W; view.height = H; applyZoom(); }
+  if (origC.width !== W || origC.height !== H) { origC.width = W; origC.height = H; const ox = origC.getContext('2d'); ox.imageSmoothingQuality = 'high'; ox.drawImage(origComp, 0, 0, W, H); }
   render();
 }
-function push() { hist.push({ base, mask: mask.slice() }); if (hist.length > 10) hist.shift(); $('undoBtn').disabled = false; }
-$('undoBtn').onclick = () => { const s = hist.pop(); if (s) setImage(s.base, s.mask); $('undoBtn').disabled = !hist.length; };
-$('resetBtn').onclick = () => { if (!orig) return; push(); setImage(orig.base, orig.mask.slice()); toast('Cambios restaurados. Puedes deshacerlo.'); };
+function push() { hist.push({ base, mask: mask.slice(), bgRemoved, pal: palette.map(p => p.off) }); if (hist.length > 10) hist.shift(); $('undoBtn').disabled = false; }
+$('undoBtn').onclick = () => { const s = hist.pop(); if (s) { bgRemoved = s.bgRemoved; setImage(s.base, s.mask); if (s.pal && s.pal.length === palette.length) { s.pal.forEach((o, i) => palette[i].off = o); renderPalette(); } } $('undoBtn').disabled = !hist.length; };
+$('resetBtn').onclick = () => { if (!orig) return; push(); bgRemoved = false; setImage(orig.base, orig.mask.slice()); srcAlpha = orig.mask.slice(); srcW = W; srcH = H; buildPalette(); toast('Imagen original restaurada. Puedes deshacerlo.'); };
 
 /* ---------- render ---------- */
+function px(o, j, b, k, a) { if (highlight && a > 0 && a < 255) { o[j] = 255; o[j+1] = 0; o[j+2] = 200; o[j+3] = 255; } else { o[j] = b[k]; o[j+1] = b[k+1]; o[j+2] = b[k+2]; o[j+3] = a; } }
 function render() {
-  if (comparing) { vctx.clearRect(0, 0, W, H); vctx.imageSmoothingQuality = 'high'; vctx.drawImage(origComp, 0, 0, W, H); return; }
   const out = vctx.createImageData(W, H), o = out.data, b = baseData.data;
-  for (let i = 0, j = 0; i < mask.length; i++, j += 4) {
-    const a = mask[i];
-    if (highlight && a > 0 && a < 255) { o[j] = 255; o[j+1] = 0; o[j+2] = 200; o[j+3] = 255; continue; }
-    o[j] = b[j]; o[j+1] = b[j+1]; o[j+2] = b[j+2]; o[j+3] = a;
-  }
-  vctx.putImageData(out, 0, 0);
-  updateInfo();
+  for (let i = 0, j = 0; i < mask.length; i++, j += 4) px(o, j, b, j, mask[i]);
+  vctx.putImageData(out, 0, 0); updateInfo();
 }
 function renderRect(x0, y0, x1, y1) {
   x0 = Math.max(0, x0 | 0); y0 = Math.max(0, y0 | 0); x1 = Math.min(W, Math.ceil(x1)); y1 = Math.min(H, Math.ceil(y1));
   const w = x1 - x0, h = y1 - y0; if (w <= 0 || h <= 0) return;
   const out = vctx.createImageData(w, h), o = out.data, b = baseData.data;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const i = (y + y0) * W + x + x0, j = (y * w + x) * 4, k = i * 4, a = mask[i];
-    if (highlight && a > 0 && a < 255) { o[j] = 255; o[j+1] = 0; o[j+2] = 200; o[j+3] = 255; continue; }
-    o[j] = b[k]; o[j+1] = b[k+1]; o[j+2] = b[k+2]; o[j+3] = a;
-  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y + y0) * W + x + x0; px(o, (y * w + x) * 4, b, i * 4, mask[i]); }
   vctx.putImageData(out, x0, y0);
 }
 function bbox(m, w, h) {
@@ -327,46 +466,62 @@ function bbox(m, w, h) {
   return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
 }
 function semiStats(m) { let s = 0, v = 0; for (let i = 0; i < m.length; i++) { const a = m[i]; if (a) { v++; if (a < 255) s++; } } return { s, v }; }
-function updateInfo() {
+function quality() {
   const bb = $('trim').checked ? (bbox(mask, W, H) || { w: W, h: H }) : { w: W, h: H };
-  const cm = Math.max(0.1, +$('wcm').value || 25), hcm = cm * bb.h / bb.w, dpi = bb.w / (cm / 2.54), need = Math.round(cm / 2.54 * 300);
-  $('info').innerHTML = `<span>Imagen: <b>${W}×${H}px</b></span><span>Diseño: <b>${bb.w}×${bb.h}px</b></span><span>Impresión: <b>${cm.toFixed(1)}×${hcm.toFixed(1)} cm</b></span>`;
-  const me = $('meter');
-  me.className = 'meter ' + (dpi >= 250 ? 'ok' : dpi >= 150 ? 'warn' : 'bad');
-  me.innerHTML = `<b>${Math.round(dpi)} ppp</b> a ${cm.toFixed(1)} cm de ancho · ` +
-    (dpi >= 250 ? 'Excelente para imprimir.' : dpi >= 150 ? `Aceptable. Para 300 ppp necesitas ${need} px de ancho: prueba “Ampliar”.` :
-      dpi * 4 >= 200 ? `Baja: se verá pixelada. Necesitas ${need} px de ancho; amplía ×${dpi * 2 >= 250 ? 2 : 4}.` : `Muy baja: ni ampliando ×4 llega a 300 ppp. Imprime más pequeño (máx. ~${(bb.w * 4 / 300 * 2.54).toFixed(0)} cm con ×4) o busca una imagen más grande.`);
-  const st = semiStats(mask), pct = st.v ? st.s / st.v * 100 : 0;
-  $('semi').innerHTML = st.s ? `<b>${st.s.toLocaleString('es')}</b> píxeles semitransparentes (<b>${pct < 0.1 ? '<0.1' : pct.toFixed(1)}%</b> del diseño). Actívalo en “Resaltado” para verlos.` : '<b>Sin semitransparencias.</b> Listo para DTF.';
+  const cm = Math.max(0.1, +$('wcm').value || 25), dpi = bb.w / (cm / 2.54);
+  return { bb, cm, dpi, hcm: cm * bb.h / bb.w, need: Math.round(cm / 2.54 * 300), lvl: dpi >= 250 ? 'ok' : dpi >= 150 ? 'warn' : 'bad' };
 }
-['wcm', 'trim'].forEach(id => $(id).addEventListener('input', () => base && updateInfo()));
+function updateInfo() {
+  const q = quality(), st = semiStats(mask), pct = st.v ? st.s / st.v * 100 : 0, semiBad = st.s > st.v * 0.002;
+  $('stats').innerHTML = `<span class="chip">${W}×${H} px</span><span class="chip ${q.lvl}">${Math.round(q.dpi)} ppp a ${q.cm} cm</span><span class="chip ${bgRemoved || st.v < W * H ? 'ok' : ''}">${st.v < W * H ? 'Sin fondo' : 'Con fondo'}</span><span class="chip ${semiBad ? 'warn' : 'ok'}">${semiBad ? 'Bordes por limpiar' : 'Bordes limpios'}</span>`;
+  const msg = q.lvl === 'ok' ? `<b>${Math.round(q.dpi)} ppp</b> a ${q.cm} cm: excelente para imprimir.` :
+    q.lvl === 'warn' ? `<b>${Math.round(q.dpi)} ppp</b> a ${q.cm} cm: aceptable. Para 300 ppp necesitas ${q.need} px de ancho; amplía ×2.` :
+    q.dpi * 4 >= 200 ? `<b>${Math.round(q.dpi)} ppp</b> a ${q.cm} cm: se verá pixelada. Necesitas ${q.need} px de ancho; amplía ×${q.dpi * 2 >= 250 ? 2 : 4}.` :
+    `<b>${Math.round(q.dpi)} ppp</b> a ${q.cm} cm: muy baja. Ni con ×4 llega; imprime a máx. ~${(q.bb.w * 4 / 300 * 2.54).toFixed(0)} cm o busca una imagen mayor.`;
+  ['meter', 'qBox'].forEach(id => { $(id).className = 'box ' + q.lvl; $(id).innerHTML = msg + ` Diseño: ${q.cm.toFixed(1)}×${q.hcm.toFixed(1)} cm.`; });
+  const qa = $('qual'); qa.hidden = q.lvl === 'ok'; qa.classList.toggle('bad', q.lvl === 'bad');
+  $('qualT').textContent = q.lvl === 'bad' ? `Baja resolución: ${Math.round(q.dpi)} ppp a ${q.cm} cm` : `Resolución justa: ${Math.round(q.dpi)} ppp a ${q.cm} cm`;
+  $('semi').className = 'box ' + (semiBad ? 'warn' : 'ok');
+  $('semi').innerHTML = st.s ? `<b>${st.s.toLocaleString('es')}</b> píxeles semitransparentes (<b>${pct < 0.1 ? '<0.1' : pct.toFixed(1)}%</b> del diseño). Pulsa “Semitransparencias” arriba del lienzo para verlos.` : '<b>Sin semitransparencias.</b> Bordes listos para DTF.';
+}
+$('qualBtn').onclick = () => showTab('calidad');
+$('wcm').addEventListener('input', () => { document.querySelectorAll('.pre').forEach(p => p.classList.toggle('on', p.dataset.cm === $('wcm').value)); base && updateInfo(); });
+$('trim').addEventListener('input', () => base && updateInfo());
+document.querySelectorAll('.pre').forEach(p => p.onclick = () => { $('wcm').value = p.dataset.cm; $('wcm').dispatchEvent(new Event('input')); });
 const bindVal = (id, f = v => v) => { const u = () => $(id + 'V').textContent = f($(id).value); $(id).addEventListener('input', u); u(); };
 bindVal('tol'); bindVal('brush'); bindVal('sens'); bindVal('choke', v => v + ' px'); bindVal('dot', v => v + ' px'); bindVal('sat', v => (+v).toFixed(2)); bindVal('holeMax', v => v + '%'); bindVal('holeThick');
 
-/* ---------- vista: zoom, fondo, resaltado, comparar ---------- */
+/* ---------- vista ---------- */
 function applyZoom() {
-  if (!W) return; const st = $('stage');
-  const fit = Math.min((st.clientWidth - 32) / W, (st.clientHeight - 32) / H, 1), z = zoom === 'fit' ? fit : zoom;
-  view.style.width = Math.max(20, W * z) + 'px'; view.style.height = Math.max(20, H * z) + 'px';
-  view._z = z; $('zv').textContent = Math.round(z * 100) + '%';
+  if (!W) return; const st = $('scroll');
+  const fit = Math.min((st.clientWidth - 48) / W, (st.clientHeight - 48) / H, 1), z = zoom === 'fit' ? fit : zoom;
+  wrap.style.width = Math.max(20, W * z) + 'px'; wrap.style.height = Math.max(20, H * z) + 'px';
+  wrap._z = z; $('zv').textContent = Math.round(z * 100) + '%';
 }
 $('zFit').onclick = () => { zoom = 'fit'; applyZoom(); };
-$('zIn').onclick = () => { zoom = Math.min(8, (view._z || 1) * 1.25); applyZoom(); };
-$('zOut').onclick = () => { zoom = Math.max(0.05, (view._z || 1) / 1.25); applyZoom(); };
-const roStage = new ResizeObserver(() => zoom === 'fit' && applyZoom()); roStage.observe($('stage'));
+$('zIn').onclick = () => { zoom = Math.min(8, (wrap._z || 1) * 1.25); applyZoom(); };
+$('zOut').onclick = () => { zoom = Math.max(0.05, (wrap._z || 1) / 1.25); applyZoom(); };
+const roStage = new ResizeObserver(() => zoom === 'fit' && applyZoom()); roStage.observe($('scroll'));
 document.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => setBg(b.dataset.bg, b));
-$('bgColor').oninput = e => setBg(e.target.value, null);
+$('bgColor').oninput = e => { setBg(e.target.value, $('swC')); $('swC').style.background = e.target.value; };
 function setBg(v, btn) {
-  document.querySelectorAll('[data-bg]').forEach(x => x.classList.toggle('on', x === btn));
-  view.classList.toggle('chk', v === 'chk'); view.classList.toggle('chkd', v === 'chkd');
-  view.style.backgroundColor = v.startsWith('#') ? v : '';
+  document.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === btn));
+  wrap.classList.toggle('chk', v === 'chk'); wrap.classList.toggle('chkd', v === 'chkd');
+  wrap.style.backgroundColor = v.startsWith('#') ? v : '';
 }
 $('hlBtn').onclick = () => { highlight = !highlight; $('hlBtn').classList.toggle('on', highlight); base && render(); };
-const cmp = on => { if (!base || comparing === on) return; comparing = on; $('cmpBtn').classList.toggle('on', on); $('cmpTag').hidden = !on; render(); };
-$('cmpBtn').addEventListener('pointerdown', () => cmp(true));
-['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('cmpBtn').addEventListener(ev, () => cmp(false)));
-$('cmpBtn').addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); cmp(true); } });
-$('cmpBtn').addEventListener('keyup', () => cmp(false));
+function setCmp(on) {
+  comparing = on; $('cmpBtn').classList.toggle('on', on);
+  ['orig', 'handle', 'tagA', 'tagB'].forEach(id => $(id).hidden = !on);
+  if (on) { if (tool !== 'none') setTool('none'); placeCmp(); }
+}
+function placeCmp() { origC.style.clipPath = `inset(0 ${(1 - cmpX) * 100}% 0 0)`; $('handle').style.left = cmpX * 100 + '%'; }
+$('cmpBtn').onclick = () => setCmp(!comparing);
+let dragCmp = false;
+wrap.addEventListener('pointerdown', e => { if (!comparing) return; dragCmp = true; wrap.setPointerCapture(e.pointerId); moveCmp(e); });
+wrap.addEventListener('pointermove', e => dragCmp && moveCmp(e));
+['pointerup', 'pointercancel'].forEach(ev => wrap.addEventListener(ev, () => dragCmp = false));
+function moveCmp(e) { const r = wrap.getBoundingClientRect(); cmpX = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); placeCmp(); }
 
 /* ---------- utilidades de imagen ---------- */
 function maskCanvas(m, w, h) { const c = mk(w, h), x = ctx2(c), d = x.createImageData(w, h); for (let i = 0; i < m.length; i++) d.data[i*4+3] = m[i]; x.putImageData(d, 0, 0); return c; }
@@ -405,19 +560,20 @@ function autoColor(c) {
   }
   return colorMap(c, (r, g, b) => saturate((r - lo[0]) * 255 / (hi[0] - lo[0]), (g - lo[1]) * 255 / (hi[1] - lo[1]), (b - lo[2]) * 255 / (hi[2] - lo[2]), 1.1));
 }
-
-/* ---------- 2: mejorar ---------- */
-$('autoBtn').onclick = () => job('Ajustando color…', () => { push(); setImage(autoColor(base), mask); });
-$('sharpBtn').onclick = () => job('Dando nitidez…', () => { push(); setImage(sharpen(base, 0.8), mask); });
-$('satBtn').onclick = () => { const s = +$('sat').value; if (s === 1) return toast('Mueve el control de intensidad: en 1.00 la imagen no cambia.'); job('Aplicando intensidad…', () => { push(); setImage(colorMap(base, (r, g, b) => saturate(r, g, b, s)), mask); $('sat').value = 1; $('satV').textContent = '1.00'; }); };
-$('upBtn').onclick = async () => {
-  const mode = $('upMode').value, f = mode.endsWith('4') ? 4 : 2;
-  if (Math.max(W, H) * f > MAXSIDE) return toast(`El resultado pasaría de ${MAXSIDE}px. Usa ×2 o recorta la imagen antes.`);
-  if (mode.startsWith('c')) return job('Ampliando…', () => { push(); const nb = sharpen(stepScale(base, W * f, H * f), 0.5), nm = readMask(stepScale(maskCanvas(mask, W, H), W * f, H * f)); setImage(nb, binarizeIfBinary(mask, nm)); applyZoom(); });
-  try { await aiUpscale(f); }
-  catch (err) { console.error(err); busy(false); toast('La IA no pudo ampliar (' + (err.message || err) + '). Prueba el modo Rápido o revisa tu conexión.', 7000); }
-};
 function binarizeIfBinary(src, m) { const st = semiStats(src); if (st.s > st.v * 0.001) return m; for (let i = 0; i < m.length; i++) m[i] = m[i] >= 128 ? 255 : 0; return m; }
+
+/* ---------- calidad ---------- */
+document.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { upMode = b.dataset.up; document.querySelectorAll('[data-up]').forEach(x => x.classList.toggle('on', x === b)); });
+$('autoBtn').onclick = () => job('Ajustando color…', () => { push(); setImage(autoColor(base), mask); buildPalette(); });
+$('sharpBtn').onclick = () => job('Dando nitidez…', () => { push(); setImage(sharpen(base, 0.8), mask); });
+$('satBtn').onclick = () => { const s = +$('sat').value; if (s === 1) return toast('Mueve el control de intensidad: en 1.00 la imagen no cambia.'); job('Aplicando intensidad…', () => { push(); setImage(colorMap(base, (r, g, b) => saturate(r, g, b, s)), mask); buildPalette(); $('sat').value = 1; $('satV').textContent = '1.00'; }); };
+$('upBtn').onclick = async () => {
+  const f = upMode.endsWith('4') ? 4 : 2;
+  if (Math.max(W, H) * f > MAXSIDE) return toast(`El resultado pasaría de ${MAXSIDE}px. Usa ×2 o recorta la imagen antes.`);
+  if (upMode.startsWith('c')) return job('Ampliando…', () => { push(); const nb = sharpen(stepScale(base, W * f, H * f), 0.5), nm = readMask(stepScale(maskCanvas(mask, W, H), W * f, H * f)); setImage(nb, binarizeIfBinary(mask, nm)); applyZoom(); toast(`Listo: ${W}×${H} px.`); });
+  try { await aiUpscale(f); }
+  catch (err) { console.error(err); busy(false); toast('La IA no pudo ampliar (' + (err.message || err) + '). Prueba el modo Rápido.', 7000); }
+};
 async function aiUpscale(f) {
   busy(true, `Ampliando ×${f} con IA…`, 'Cargando el modelo (solo la primera vez tarda más)…');
   const T = await import(HF);
@@ -444,18 +600,30 @@ async function aiUpscale(f) {
   busy(false); applyZoom(); toast(`Listo: ${NW}×${NH} px.`);
 }
 
-/* ---------- 3: quitar fondo ---------- */
-$('rmBtn').onclick = async () => {
+/* ---------- fondo ---------- */
+async function removeBgAI() {
   busy(true, 'Quitando el fondo con IA…', 'Cargando el modelo (solo la primera vez tarda más)…');
+  const { removeBackground } = await import(IMGLY);
+  const blob = await new Promise(r => base.toBlob(r, 'image/png'));
+  const res = await removeBackground(blob, { model: $('bgModel').value, output: { format: 'image/png' },
+    progress: (key, cur, tot) => { if (tot) prog(cur / tot, key.startsWith('fetch') ? `Descargando modelo: ${Math.round(cur / 1e6)} / ${Math.round(tot / 1e6)} MB` : 'Analizando la imagen…'); } });
+  const bmp = await createImageBitmap(res), c = mk(W, H); ctx2(c).drawImage(bmp, 0, 0, W, H);
+  const a = readMask(c); push(); const m = mask.slice(); for (let i = 0; i < m.length; i++) m[i] = m[i] * a[i] / 255;
+  bgRemoved = true; setImage(base, m); busy(false);
+}
+$('rmBtn').onclick = async () => {
+  try { await removeBgAI(); toast('Fondo eliminado. Ahora limpia los bordes en la pestaña “Bordes”.', 6000); showTab('dtf'); }
+  catch (err) { console.error(err); busy(false); toast('No se pudo quitar el fondo con IA (' + (err.message || err) + '). Prueba “Fondo liso”.', 7000); }
+};
+$('autoDtf').onclick = async () => {
   try {
-    const { removeBackground } = await import(IMGLY);
-    const blob = await new Promise(r => base.toBlob(r, 'image/png'));
-    const res = await removeBackground(blob, { model: $('bgModel').value, output: { format: 'image/png' },
-      progress: (key, cur, tot) => { if (tot) prog(cur / tot, key.startsWith('fetch') ? `Descargando modelo: ${Math.round(cur / 1e6)} / ${Math.round(tot / 1e6)} MB` : 'Analizando la imagen…'); } });
-    const bmp = await createImageBitmap(res), c = mk(W, H); ctx2(c).drawImage(bmp, 0, 0, W, H);
-    const a = readMask(c); push(); const m = mask.slice(); for (let i = 0; i < m.length; i++) m[i] = m[i] * a[i] / 255;
-    setImage(base, m); busy(false); toast('Fondo eliminado. La IA deja bordes suaves: corrígelos en el paso 5.', 6000);
-  } catch (err) { console.error(err); busy(false); toast('No se pudo quitar el fondo con IA (' + (err.message || err) + '). Prueba “Borrar fondo liso”.', 7000); }
+    if (!bgRemoved && semiStats(mask).v === W * H) await removeBgAI();
+    busy(true, 'Limpiando bordes…'); await tick();
+    const st = semiStats(mask);
+    if (st.s) { push(); setImage(base, correct(mask, W, H, 'mod', 25, 8)); }
+    busy(false); showTab('exportar');
+    toast(quality().lvl === 'ok' ? 'Listo para DTF. Elige el tamaño y descarga.' : 'Fondo y bordes listos. Ojo: la resolución es baja para ese tamaño; mejórala en “Calidad”.', 7000);
+  } catch (err) { console.error(err); busy(false); toast('No se pudo completar (' + (err.message || err) + '). Prueba “Fondo liso” en la pestaña Fondo.', 7000); }
 };
 const tolV = () => +$('tol').value * 4.4;
 function nearFn(ref) {
@@ -475,8 +643,54 @@ function colorErase(seeds, global) {
       if (x > 0) st.push(i - 1); if (x < W - 1) st.push(i + 1); if (i >= W) st.push(i - W); if (i < W * (H - 1)) st.push(i + W);
     }
   }
-  push(); setImage(base, m);
+  push(); bgRemoved = true; setImage(base, m);
 }
+/* ---------- paleta: toca un color para borrarlo ---------- */
+function buildPalette() {
+  const s = Math.min(1, 220 / Math.max(W, H)), w = Math.max(1, Math.round(W * s)), h = Math.max(1, Math.round(H * s));
+  const d = ctx2(stepScale(base, w, h)).getImageData(0, 0, w, h).data, ms = readMask(stepScale(maskCanvas(srcAlpha, W, H), w, h));
+  const bk = new Map(); let tot = 0;
+  for (let i = 0; i < w * h; i++) { if (ms[i] < 128) continue; const k = i * 4, r = d[k], g = d[k+1], b = d[k+2], key = (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4);
+    let e = bk.get(key); if (!e) bk.set(key, e = [0, 0, 0, 0]); e[0]++; e[1] += r; e[2] += g; e[3] += b; tot++; }
+  const merged = [];
+  for (const e of [...bk.values()].sort((a, b) => b[0] - a[0])) {
+    const c = [e[1] / e[0], e[2] / e[0], e[3] / e[0]];
+    const t = merged.find(m => Math.hypot(m.c[0] - c[0], m.c[1] - c[1], m.c[2] - c[2]) < 34);
+    if (t) t.n += e[0]; else merged.push({ c, n: e[0] });
+  }
+  palette = merged.filter(m => m.n / tot >= 0.004).sort((a, b) => b.n - a.n).slice(0, 12).map(m => ({ rgb: m.c.map(Math.round), pct: m.n / tot * 100, off: false }));
+  renderPalette();
+}
+const hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+function renderPalette() {
+  $('pal').innerHTML = palette.map((p, i) => `<button class="cl${p.off ? ' off' : ''}" data-i="${i}" title="${p.off ? 'Recuperar' : 'Borrar'} ${hex(p.rgb)}"><i style="background:${hex(p.rgb)}"></i>${p.off ? 'Borrado' : (p.pct < 1 ? '<1' : Math.round(p.pct)) + '%'}</button>`).join('') || '<span class="hint">No se detectaron colores.</span>';
+  $('pal').querySelectorAll('.cl').forEach(b => {
+    b.onclick = () => togglePalette(+b.dataset.i);
+    b.onpointerenter = e => { if (e.pointerType === 'mouse' && !palette[+b.dataset.i].off) previewColor(palette[+b.dataset.i].rgb); };
+    b.onpointerleave = e => { if (e.pointerType === 'mouse' && base) render(); };
+  });
+}
+function previewColor(rgb) {
+  const near = nearFn([rgb]), out = vctx.createImageData(W, H), o = out.data, b = baseData.data;
+  for (let i = 0, j = 0; i < mask.length; i++, j += 4) { if (mask[i] && near(i)) { o[j] = 255; o[j+1] = 0; o[j+2] = 200; o[j+3] = 255; } else px(o, j, b, j, mask[i]); }
+  vctx.putImageData(out, 0, 0);
+}
+function togglePalette(i) {
+  const p = palette[i], near = nearFn([p.rgb]), m = mask.slice();
+  if (p.off) { for (let k = 0; k < m.length; k++) if (near(k)) m[k] = srcAlpha[k]; }
+  else if (scope === 'all') { for (let k = 0; k < m.length; k++) if (near(k)) m[k] = 0; }
+  else {
+    const seen = new Uint8Array(W * H), st = [];
+    for (let x = 0; x < W; x++) st.push(x, (H - 1) * W + x); for (let y = 0; y < H; y++) st.push(y * W, y * W + W - 1);
+    while (st.length) { const k = st.pop(); if (seen[k]) continue; seen[k] = 1; if (!near(k)) continue; m[k] = 0;
+      const x = k % W; if (x > 0) st.push(k - 1); if (x < W - 1) st.push(k + 1); if (k >= W) st.push(k - W); if (k < W * (H - 1)) st.push(k + W); }
+  }
+  push(); p.off = !p.off; if (p.off) { lastBg = [p.rgb]; bgRemoved = true; }
+  setImage(base, m); renderPalette();
+  toast(p.off ? 'Color borrado. Tócalo otra vez para recuperarlo.' : 'Color recuperado.', 2500);
+}
+document.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => { scope = b.dataset.scope; document.querySelectorAll('[data-scope]').forEach(x => x.classList.toggle('on', x === b)); });
+
 $('cornersBtn').onclick = () => job('Borrando fondo…', () => colorErase([[0, 0], [W - 1, 0], [0, H - 1], [W - 1, H - 1]], false));
 $('holesBtn').onclick = () => job('Buscando huecos cerrados…', () => {
   const b = baseData.data;
@@ -491,39 +705,39 @@ $('holesBtn').onclick = () => job('Buscando huecos cerrados…', () => {
       const x = i % W, nb = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i >= W ? i - W : -1, i < W * (H - 1) ? i + W : -1];
       for (const n of nb) if (n >= 0 && !lab[n] && m[n] && near(n)) { lab[n] = id; st.push(n); } }
     if (big || comp.length < minArea) continue;
-    // grosor medio = 2·área / perímetro: los huecos de letras son compactos; los trazos y sombras del dibujo, finos
     let per = 0;
     for (const i of comp) { const x = i % W; if (x === 0 || x === W - 1 || i < W || i >= W * (H - 1) || lab[i-1] !== id || lab[i+1] !== id || lab[i-W] !== id || lab[i+W] !== id) per++; }
     if (2 * comp.length / per < minThick) continue;
     for (const i of comp) m[i] = 0; holes++;
   }
-  if (!holes) return toast('No encontré huecos cerrados de ese color. Sube la tolerancia o el tamaño máximo.');
-  push(); setImage(base, m); toast(`Limpié ${holes} huecos. Si borró algo de más, pulsa Deshacer y baja “Hueco máximo”.`);
+  if (!holes) return toast('No encontré huecos cerrados de ese color. Sube la tolerancia o revisa los ajustes avanzados.');
+  push(); setImage(base, m); toast(`Limpié ${holes} huecos. Si borró algo de más, pulsa Deshacer.`);
 });
 $('blackBtn').onclick = () => job('Quitando el negro…', () => {
   const b = baseData.data, m = mask.slice(), lo = +$('tol').value * 1.1, hi = lo + 50;
   for (let i = 0; i < m.length; i++) { const k = i * 4, v = Math.max(b[k], b[k+1], b[k+2]); if (v <= lo) m[i] = 0; else if (v < hi) m[i] = m[i] * (v - lo) / (hi - lo); }
-  push(); setImage(base, m); toast('Negro eliminado: la camiseta negra hará de negro. Las sombras quedan suaves: pásalas a “Semitono” en el paso 5.', 7000);
+  push(); bgRemoved = true; setImage(base, m); toast('Negro eliminado: la camiseta negra hará de negro. Pasa las sombras a “Semitono” en la pestaña Bordes.', 7000);
 });
 
-/* ---------- 4: herramientas sobre el lienzo ---------- */
+/* ---------- herramientas sobre el lienzo ---------- */
 function setTool(t) {
   tool = tool === t ? 'none' : t;
   $('pickBtn').classList.toggle('on', tool === 'pick'); $('eraseBtn').classList.toggle('on', tool === 'erase'); $('restoreBtn').classList.toggle('on', tool === 'restore');
-  view.style.cursor = tool === 'none' ? 'default' : 'crosshair'; view.style.touchAction = tool === 'none' ? 'auto' : 'none';
+  wrap.style.cursor = tool === 'none' ? (comparing ? 'ew-resize' : 'default') : 'crosshair'; wrap.style.touchAction = tool === 'none' && !comparing ? 'pan-x pan-y' : 'none';
+  if (tool !== 'none' && comparing) setCmp(false);
   if (tool === 'pick') toast('Toca el color del fondo que quieres borrar.');
 }
 $('pickBtn').onclick = () => setTool('pick'); $('eraseBtn').onclick = () => setTool('erase'); $('restoreBtn').onclick = () => setTool('restore');
 const pt = e => { const r = view.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
 let painting = false, last = null;
 function dab(x, y) {
-  const r = +$('brush').value / 2, v = tool === 'erase' ? 0 : 255;
+  const r = +$('brush').value / 2 / (wrap._z || 1), v = tool === 'erase' ? 0 : 255;
   const x0 = Math.max(0, Math.floor(x - r)), x1 = Math.min(W - 1, Math.ceil(x + r)), y0 = Math.max(0, Math.floor(y - r)), y1 = Math.min(H - 1, Math.ceil(y + r));
   for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) if ((xx - x) ** 2 + (yy - y) ** 2 <= r * r) mask[yy * W + xx] = v;
   return [x0, y0, x1 + 1, y1 + 1];
 }
 view.addEventListener('pointerdown', e => {
-  if (tool === 'none') return; e.preventDefault(); const [x, y] = pt(e);
+  if (tool === 'none' || comparing) return; e.preventDefault(); const [x, y] = pt(e);
   if (tool === 'pick') { colorErase([[Math.min(W - 1, Math.max(0, x | 0)), Math.min(H - 1, Math.max(0, y | 0))]], $('global').checked); return; }
   push(); painting = true; view.setPointerCapture(e.pointerId); last = [x, y]; renderRect(...dab(x, y));
 });
@@ -536,29 +750,29 @@ view.addEventListener('pointermove', e => {
 const endPaint = () => { if (painting) { painting = false; updateInfo(); } };
 view.addEventListener('pointerup', endPaint); view.addEventListener('pointercancel', endPaint);
 
-/* ---------- 5: semitransparencias ---------- */
-const sty = () => document.querySelector('input[name=sty]:checked').value;
+/* ---------- bordes / semitransparencias ---------- */
 const hints = { mod: 'Menos sensibilidad = más suave (conserva más borde). Más = más agresivo (borra más).', agr: 'Todo lo que tenga menos del 50% de opacidad se borra y el resto queda sólido.', ht: 'Las zonas a medio transparentar se convierten en puntos sólidos, como en serigrafía. Ideal para sombras, humo o degradados.' };
-document.querySelectorAll('input[name=sty]').forEach(r => r.addEventListener('change', () => { const s = sty(); $('sensRow').hidden = s === 'agr'; $('dotRow').hidden = s !== 'ht'; $('styHint').textContent = hints[s]; }));
-function correct(src, w, h, style, sens, dot) {
+function setSty(s) { style = s; document.querySelectorAll('[data-sty]').forEach(b => b.classList.toggle('on', b.dataset.sty === s)); $('sensRow').hidden = s === 'agr'; $('dotRow').hidden = s !== 'ht'; $('styHint').textContent = hints[s]; }
+document.querySelectorAll('[data-sty]').forEach(b => b.onclick = () => setSty(b.dataset.sty)); setSty('mod');
+function correct(src, w, h, sty, sens, dot) {
   const m = src.slice();
-  if (style === 'ht') {
-    const floor = sens * 0.6, c = dot, ca = Math.SQRT1_2, TWO_PI = Math.PI * 2;
+  if (sty === 'ht') {
+    const floor = sens * 0.6, c = dot, ca = Math.SQRT1_2, TP = Math.PI * 2;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const i = y * w + x, a = m[i]; if (a >= 250) { m[i] = 255; continue; } if (a <= floor) { m[i] = 0; continue; }
-      const u = (x + y) * ca, v = (x - y) * ca, f = (Math.cos(TWO_PI * u / c) + Math.cos(TWO_PI * v / c)) / 4 + 0.5;
+      const u = (x + y) * ca, v = (x - y) * ca, f = (Math.cos(TP * u / c) + Math.cos(TP * v / c)) / 4 + 0.5;
       m[i] = a / 255 >= 1 - f ? 255 : 0;
     }
-  } else { const t = style === 'agr' ? 128 : Math.max(1, sens * 2.55); for (let i = 0; i < m.length; i++) m[i] = m[i] >= t ? 255 : 0; }
+  } else { const t = sty === 'agr' ? 128 : Math.max(1, sens * 2.55); for (let i = 0; i < m.length; i++) m[i] = m[i] >= t ? 255 : 0; }
   return m;
 }
 $('semiBtn').onclick = () => job('Corrigiendo semitransparencias…', () => {
   const st = semiStats(mask); if (!st.s) return toast('No hay semitransparencias que corregir.');
-  push(); setImage(base, correct(mask, W, H, sty(), +$('sens').value, +$('dot').value));
-  toast(`Corregidos ${st.s.toLocaleString('es')} píxeles. Usa Antes/Después para comparar.`);
+  push(); setImage(base, correct(mask, W, H, style, +$('sens').value, +$('dot').value));
+  toast(`Corregidos ${st.s.toLocaleString('es')} píxeles. Usa Antes / Después para comparar.`);
 });
 
-/* ---------- 6: exportar ---------- */
+/* ---------- exportar ---------- */
 function choke(m, w, h, r) {
   for (let p = 0; p < r; p++) { const n = m.slice();
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!m[i]) continue;
@@ -597,7 +811,7 @@ async function makePdf(c, dpi) {
   let len = 0; const add = x => { const u = typeof x === 'string' ? te.encode(x) : x; parts.push(u); len += u.length; };
   const obj = (n, body, stream) => { offs[n] = len; add(`${n} 0 obj\n${body}\n`); if (stream) { add('stream\n'); add(stream); add('\nendstream\n'); } add('endobj\n'); };
   const content = `q ${pw} 0 0 ${ph} 0 0 cm /Im1 Do Q`;
-  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  add('%PDF-1.4\n');
   obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
   obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
   obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im1 5 0 R >> >> /Contents 4 0 R >>`);
@@ -608,18 +822,25 @@ async function makePdf(c, dpi) {
   add(x + `trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
   return new Blob(parts, { type: 'application/pdf' });
 }
-function save(blob, fn) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); }
-function warnSemi() { const st = semiStats(mask); return st.s > st.v * 0.002 ? ' Ojo: quedan semitransparencias sin corregir (paso 5).' : ''; }
+async function save(blob, fn) {
+  const file = new File([blob], fn, { type: blob.type });
+  if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    try { await navigator.share({ files: [file], title: fn }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+function warnSemi() { const st = semiStats(mask); return st.s > st.v * 0.002 ? ' Ojo: quedan bordes semitransparentes (pestaña Bordes).' : ''; }
 const sizeTxt = c => `${(c.width / 300 * 2.54).toFixed(1)}×${(c.height / 300 * 2.54).toFixed(1)} cm`;
 $('expBtn').onclick = () => job('Preparando el PNG…', async () => {
   const c = await buildOutput(), blob = await pngWithDpi(await new Promise(r => c.toBlob(r, 'image/png')), 300);
-  save(blob, `${name}-DTF-${c.width}x${c.height}-300ppp.png`); toast(`PNG descargado: ${c.width}×${c.height} px · ${sizeTxt(c)} a 300 ppp.` + warnSemi(), 7000);
+  await save(blob, `${name}-DTF-${c.width}x${c.height}-300ppp.png`); toast(`PNG listo: ${c.width}×${c.height} px · ${sizeTxt(c)} a 300 ppp.` + warnSemi(), 7000);
 });
 $('pdfBtn').onclick = () => job('Preparando el PDF…', async () => {
   if (typeof CompressionStream === 'undefined') throw new Error('tu navegador no permite crear PDF; actualízalo o usa Chrome');
-  const c = await buildOutput(); save(await makePdf(c, 300), `${name}-DTF-${sizeTxt(c).replace(/ /g, '')}.pdf`);
-  toast(`PDF descargado a tamaño real: ${sizeTxt(c)}, fondo transparente.` + warnSemi(), 7000);
+  const c = await buildOutput(); await save(await makePdf(c, 300), `${name}-DTF-${sizeTxt(c).replace(/ /g, '')}.pdf`);
+  toast(`PDF listo a tamaño real: ${sizeTxt(c)}, fondo transparente.` + warnSemi(), 7000);
 });
+$('dlTop').onclick = () => { showTab('exportar'); $('expBtn').click(); };
 }
 </script>
 </body>
