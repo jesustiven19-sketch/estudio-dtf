@@ -45,7 +45,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100vh - 61px);height:calc(100dvh - 61px)}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);height:auto}}
 .stage{position:relative;display:flex;flex-direction:column;min-height:0;background:radial-gradient(circle at 50% 40%,#1a1a22,#0b0b0e 70%)}
-@media(max-width:900px){.stage{height:58vh;height:58dvh}}
+@media(max-width:900px){.stage{height:46vh;height:46dvh;position:sticky;top:var(--hdr,61px);z-index:4;border-bottom:1px solid var(--line);box-shadow:0 8px 20px #0008}}
 #scroll{flex:1;overflow:auto;display:grid;place-items:center;padding:24px;position:relative}
 #wrap{position:relative;box-shadow:0 20px 60px #000a;border-radius:4px;overflow:hidden;touch-action:pan-x pan-y}
 #wrap canvas{display:block;width:100%;height:100%}
@@ -203,7 +203,7 @@ select,input[type=number]{min-height:44px;border:1px solid var(--line);border-ra
           <span class="tag" id="tagB" hidden style="right:10px">Después</span>
         </div>
       </div>
-      <div id="qual" hidden><span id="qualT"></span><button class="btn" id="qualBtn">Mejorar calidad</button></div>
+      <div id="qual" hidden><span id="qualT"></span><button class="btn" id="qualBtn">Mejorar calidad</button><button class="btn" id="qualX" title="Cerrar aviso" style="padding:0 10px">×</button></div>
       <div class="float fl-bg" role="group" aria-label="Fondo de vista previa">
         <button class="sw chk on" data-bg="chk" title="Transparente claro"></button>
         <button class="sw chkd" data-bg="chkd" title="Transparente oscuro"></button>
@@ -484,12 +484,13 @@ function updateInfo() {
     q.dpi * 4 >= 200 ? `<b>${Math.round(q.dpi)} ppp</b> a ${q.cm} cm: se verá pixelada. Necesitas ${q.need} px de ancho; amplía ×${q.dpi * 2 >= 250 ? 2 : 4}.` :
     `<b>${Math.round(q.dpi)} ppp</b> a ${q.cm} cm: muy baja. Ni con ×4 llega; imprime a máx. ~${(q.bb.w * 4 / 300 * 2.54).toFixed(0)} cm o busca una imagen mayor.`;
   ['meter', 'qBox'].forEach(id => { $(id).className = 'box ' + q.lvl; $(id).innerHTML = msg + ` Diseño: ${q.cm.toFixed(1)}×${q.hcm.toFixed(1)} cm.`; });
-  const qa = $('qual'); qa.hidden = q.lvl === 'ok'; qa.classList.toggle('bad', q.lvl === 'bad');
+  const qa = $('qual'); const qKey = q.lvl + Math.round(q.dpi); if (qa.dataset.k !== qKey) { qa.dataset.k = qKey; qa.dataset.x = ''; } qa.hidden = q.lvl === 'ok' || qa.dataset.x === '1'; qa.classList.toggle('bad', q.lvl === 'bad');
   $('qualT').textContent = q.lvl === 'bad' ? `Baja resolución: ${Math.round(q.dpi)} ppp a ${q.cm} cm` : `Resolución justa: ${Math.round(q.dpi)} ppp a ${q.cm} cm`;
   $('semi').className = 'box ' + (semiBad ? 'warn' : 'ok');
   $('semi').innerHTML = st.s ? `<b>${st.s.toLocaleString('es')}</b> píxeles semitransparentes (<b>${pct < 0.1 ? '<0.1' : pct.toFixed(1)}%</b> del diseño). Pulsa “Semitransparencias” arriba del lienzo para verlos.` : '<b>Sin semitransparencias.</b> Bordes listos para DTF.';
 }
 $('qualBtn').onclick = () => showTab('calidad');
+$('qualX').onclick = () => { $('qual').dataset.x = '1'; $('qual').hidden = true; };
 $('wcm').addEventListener('input', () => { document.querySelectorAll('.pre').forEach(p => p.classList.toggle('on', p.dataset.cm === $('wcm').value)); base && updateInfo(); });
 $('trim').addEventListener('input', () => base && updateInfo());
 document.querySelectorAll('.pre').forEach(p => p.onclick = () => { $('wcm').value = p.dataset.cm; $('wcm').dispatchEvent(new Event('input')); });
@@ -507,6 +508,7 @@ $('zFit').onclick = () => { zoom = 'fit'; applyZoom(); };
 $('zIn').onclick = () => { zoom = Math.min(8, (wrap._z || 1) * 1.25); applyZoom(); };
 $('zOut').onclick = () => { zoom = Math.max(0.05, (wrap._z || 1) / 1.25); applyZoom(); };
 const roStage = new ResizeObserver(() => zoom === 'fit' && applyZoom()); roStage.observe($('scroll'));
+const roHdr = new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', document.querySelector('.top').offsetHeight + 'px')); roHdr.observe(document.querySelector('.top'));
 document.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => setBg(b.dataset.bg, b));
 $('bgColor').oninput = e => { setBg(e.target.value, $('swC')); $('swC').style.background = e.target.value; };
 function setBg(v, btn) {
@@ -871,11 +873,8 @@ async function makePdf(c, dpi) {
   return new Blob(parts, { type: 'application/pdf' });
 }
 async function save(blob, fn) {
-  const file = new File([blob], fn, { type: blob.type });
-  if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
-    try { await navigator.share({ files: [file], title: fn }); return; } catch (e) { if (e.name === 'AbortError') return; }
-  }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 function warnSemi() { const st = semiStats(mask); return st.s > st.v * 0.002 ? ' Ojo: quedan bordes semitransparentes (pestaña Bordes).' : ''; }
 const sizeTxt = c => `${(c.width / 300 * 2.54).toFixed(1)}×${(c.height / 300 * 2.54).toFixed(1)} cm`;
