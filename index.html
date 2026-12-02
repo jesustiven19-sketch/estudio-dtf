@@ -282,15 +282,21 @@ select,input[type=number]{min-height:44px;border:1px solid var(--line);border-ra
       <div class="pane" data-pane="calidad" hidden>
         <div class="box" id="qBox">—</div>
         <div class="sec">
-          <h3>Ampliar y mejorar</h3>
+          <h3>Motor de mejora (como Upscayl)</h3>
           <div class="grid2">
-            <button class="opt on" data-up="ai2"><b>IA ×2</b>Imágenes limpias</button>
-            <button class="opt" data-up="ai4"><b>IA ×4</b>Fotos de WhatsApp</button>
-            <button class="opt" data-up="c2"><b>Rápido ×2</b>Sin IA, instantáneo</button>
-            <button class="opt" data-up="c4"><b>Rápido ×4</b>Sin IA, instantáneo</button>
+            <button class="opt on" data-eng="anime"><b>Anime y dibujos</b>Real-ESRGAN Anime · 10 MB</button>
+            <button class="opt" data-eng="general"><b>WhatsApp y logos</b>Real-ESRGAN General · 5 MB · el más rápido</button>
+            <button class="opt" data-eng="animesharp"><b>Dibujo extra nítido</b>AnimeSharp V2 · 9 MB</button>
+            <button class="opt" data-eng="ultra"><b>UltraSharp</b>Máximo detalle · 36 MB · lento</button>
           </div>
-          <button class="btn pri" id="upBtn" disabled><svg class="i"><use href="#i-spark"/></svg>Ampliar imagen</button>
-          <p>Amplía antes de quitar el fondo para conseguir bordes más limpios.</p>
+          <button class="opt" data-eng="classic" style="width:100%"><b>Sin IA</b>Instantáneo, calidad básica</button>
+          <h3>Aumento</h3>
+          <div class="seg2">
+            <button class="opt on" data-x="2"><b>×2</b>Doble de tamaño</button>
+            <button class="opt" data-x="4"><b>×4</b>Cuádruple</button>
+          </div>
+          <button class="btn pri" id="upBtn" disabled><svg class="i"><use href="#i-spark"/></svg>Mejorar calidad</button>
+          <p id="engHint">Mejora antes de quitar el fondo para conseguir bordes más limpios. Cada motor se descarga una sola vez y queda guardado.</p>
         </div>
         <div class="sec">
           <h3>Color</h3>
@@ -361,13 +367,12 @@ select,input[type=number]{min-height:44px;border:1px solid var(--line);border-ra
 <script>
 {
 const IMGLY = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
-const HF = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
 const MAXSIDE = 8000;
 const $ = id => document.getElementById(id);
 const view = $('view'), vctx = view.getContext('2d'), origC = $('orig'), wrap = $('wrap');
 let W = 0, H = 0, base = null, baseData = null, mask = null, orig = null, origComp = null, name = 'diseno';
 let srcAlpha = null, srcW = 0, srcH = 0, palette = [], scope = 'all';
-let hist = [], tool = 'none', zoom = 'fit', upPipes = {}, highlight = false, comparing = false, cmpX = 0.5, lastBg = null, upMode = 'ai2', style = 'mod', bgRemoved = false;
+let hist = [], tool = 'none', zoom = 'fit', highlight = false, comparing = false, cmpX = 0.5, lastBg = null, style = 'mod', bgRemoved = false;
 
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const ctx2 = c => c.getContext('2d', { willReadFrequently: true });
@@ -563,42 +568,85 @@ function autoColor(c) {
 function binarizeIfBinary(src, m) { const st = semiStats(src); if (st.s > st.v * 0.001) return m; for (let i = 0; i < m.length; i++) m[i] = m[i] >= 128 ? 255 : 0; return m; }
 
 /* ---------- calidad ---------- */
-document.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { upMode = b.dataset.up; document.querySelectorAll('[data-up]').forEach(x => x.classList.toggle('on', x === b)); });
+const ENG = {
+  anime: { f: 'RealESRGAN_anime_x4_fp16.onnx', x: 4, mb: 10, name: 'Anime' },
+  general: { f: 'RealESR_General_x4.onnx', x: 4, mb: 5, name: 'General' },
+  animesharp: { f: 'AnimeSharpV2_MoSR_Sharp_x2_fp16.onnx', x: 2, mb: 9, name: 'AnimeSharp' },
+  ultra: { f: 'UltraSharp_x4_fp16.onnx', x: 4, mb: 36, name: 'UltraSharp' }
+};
+const MODEL_BASE = 'https://huggingface.co/baker76/upscale-models/resolve/main/';
+const ORT_VER = '1.23.2';
+let eng = 'anime', upX = 2, ortMod = null; const sessions = {};
+document.querySelectorAll('[data-eng]').forEach(b => b.onclick = () => { eng = b.dataset.eng; document.querySelectorAll('[data-eng]').forEach(x => x.classList.toggle('on', x === b)); });
+document.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { upX = +b.dataset.x; document.querySelectorAll('[data-x]').forEach(x => x.classList.toggle('on', x === b)); });
 $('autoBtn').onclick = () => job('Ajustando color…', () => { push(); setImage(autoColor(base), mask); buildPalette(); });
 $('sharpBtn').onclick = () => job('Dando nitidez…', () => { push(); setImage(sharpen(base, 0.8), mask); });
 $('satBtn').onclick = () => { const s = +$('sat').value; if (s === 1) return toast('Mueve el control de intensidad: en 1.00 la imagen no cambia.'); job('Aplicando intensidad…', () => { push(); setImage(colorMap(base, (r, g, b) => saturate(r, g, b, s)), mask); buildPalette(); $('sat').value = 1; $('satV').textContent = '1.00'; }); };
-$('upBtn').onclick = async () => {
-  const f = upMode.endsWith('4') ? 4 : 2;
-  if (Math.max(W, H) * f > MAXSIDE) return toast(`El resultado pasaría de ${MAXSIDE}px. Usa ×2 o recorta la imagen antes.`);
-  if (upMode.startsWith('c')) return job('Ampliando…', () => { push(); const nb = sharpen(stepScale(base, W * f, H * f), 0.5), nm = readMask(stepScale(maskCanvas(mask, W, H), W * f, H * f)); setImage(nb, binarizeIfBinary(mask, nm)); applyZoom(); toast(`Listo: ${W}×${H} px.`); });
-  try { await aiUpscale(f); }
-  catch (err) { console.error(err); busy(false); toast('La IA no pudo ampliar (' + (err.message || err) + '). Prueba el modo Rápido.', 7000); }
-};
-async function aiUpscale(f) {
-  busy(true, `Ampliando ×${f} con IA…`, 'Cargando el modelo (solo la primera vez tarda más)…');
-  const T = await import(HF);
-  const model = f === 4 ? 'Xenova/swin2SR-compressed-sr-x4-48' : 'Xenova/swin2SR-classical-sr-x2-64';
-  const cb = p => { if (p.status === 'progress' && p.total) prog(p.loaded / p.total * 0.3, `Descargando modelo: ${Math.round(p.loaded / 1e6)} / ${Math.round(p.total / 1e6)} MB`); };
-  if (!upPipes[model]) {
-    try { upPipes[model] = navigator.gpu ? await T.pipeline('image-to-image', model, { device: 'webgpu', progress_callback: cb }) : null; } catch (e) { upPipes[model] = null; }
-    if (!upPipes[model]) upPipes[model] = await T.pipeline('image-to-image', model, { progress_callback: cb });
-  }
-  const up = upPipes[model], TS = 128, OV = 8, NW = W * f, NH = H * f, out = new ImageData(NW, NH), o = out.data, src = baseData.data;
-  const tiles = Math.ceil(W / TS) * Math.ceil(H / TS); let done = 0;
-  for (let ty = 0; ty < H; ty += TS) for (let tx = 0; tx < W; tx += TS) {
-    const sx = Math.max(0, tx - OV), sy = Math.max(0, ty - OV), ex = Math.min(W, tx + TS + OV), ey = Math.min(H, ty + TS + OV), sw = ex - sx, sh = ey - sy;
-    const rgb = new Uint8ClampedArray(sw * sh * 3);
-    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) { const k = ((y + sy) * W + x + sx) * 4, j = (y * sw + x) * 3; rgb[j] = src[k]; rgb[j+1] = src[k+1]; rgb[j+2] = src[k+2]; }
-    const r = await up(new T.RawImage(rgb, sw, sh, 3)), rd = r.data, rc = r.channels, rw = r.width;
-    const cx0 = (tx - sx) * f, cy0 = (ty - sy) * f, cw = (Math.min(W, tx + TS) - tx) * f, ch = (Math.min(H, ty + TS) - ty) * f;
-    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { const s = ((cy0 + y) * rw + cx0 + x) * rc, d = ((ty * f + y) * NW + tx * f + x) * 4; o[d] = rd[s]; o[d+1] = rd[s+1]; o[d+2] = rd[s+2]; o[d+3] = 255; }
-    done++; prog(0.3 + 0.7 * done / tiles, `Procesando bloque ${done} de ${tiles}`); await tick();
-  }
-  push();
-  const nb = mk(NW, NH); ctx2(nb).putImageData(out, 0, 0);
-  setImage(nb, binarizeIfBinary(mask, readMask(stepScale(maskCanvas(mask, W, H), NW, NH))));
-  busy(false); applyZoom(); toast(`Listo: ${NW}×${NH} px.`);
+
+async function getModelBytes(file, onp) {
+  const url = MODEL_BASE + file; let cache = null;
+  try { cache = await caches.open('estudio-dtf-motores'); const hit = await cache.match(url); if (hit) return new Uint8Array(await hit.arrayBuffer()); } catch (e) {}
+  const resp = await fetch(url); if (!resp.ok) throw new Error('no se pudo descargar el motor (' + resp.status + ')');
+  const total = +resp.headers.get('content-length') || 0, rd = resp.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onp(got, total); }
+  const blob = new Blob(parts);
+  try { if (cache) await cache.put(url, new Response(blob)); } catch (e) {}
+  return new Uint8Array(await blob.arrayBuffer());
 }
+async function getSession(key) {
+  if (sessions[key]) return sessions[key];
+  if (!ortMod) { ortMod = await import(`https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VER}/dist/ort.webgpu.min.mjs`); ortMod.env.wasm.wasmPaths = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VER}/dist/`; }
+  const e = ENG[key];
+  const bytes = await getModelBytes(e.f, (g, t) => prog(t ? g / t * 0.25 : 0.1, `Descargando motor ${e.name}: ${(g / 1e6).toFixed(1)} / ${t ? (t / 1e6).toFixed(0) : e.mb} MB (solo la primera vez)`));
+  prog(0.27, 'Preparando el motor…');
+  let s = null, gpu = false;
+  if (navigator.gpu) { try { s = await ortMod.InferenceSession.create(bytes, { executionProviders: ['webgpu'] }); gpu = true; } catch (err) { s = null; } }
+  if (!s) s = await ortMod.InferenceSession.create(bytes, { executionProviders: ['wasm'] });
+  return sessions[key] = { s, gpu, x: e.x };
+}
+// Ejecuta el modelo por bloques sobre un RGBA (w×h) y devuelve RGBA (w·x × h·x)
+async function runTiles(S, src, w, h, label, p0, p1) {
+  const x = S.x, TS = S.gpu ? 160 : 96, OV = 10, NW = w * x, NH = h * x, out = new Uint8ClampedArray(NW * NH * 4);
+  const nx = Math.ceil(w / TS), ny = Math.ceil(h / TS), tiles = nx * ny; let done = 0; const t0 = performance.now();
+  for (let ty = 0; ty < h; ty += TS) for (let tx = 0; tx < w; tx += TS) {
+    const sx = Math.max(0, tx - OV), sy = Math.max(0, ty - OV), ex = Math.min(w, tx + TS + OV), ey = Math.min(h, ty + TS + OV), sw = ex - sx, sh = ey - sy, pl = sw * sh;
+    const inp = new Float32Array(3 * pl);
+    for (let y = 0; y < sh; y++) for (let xx = 0; xx < sw; xx++) { const k = ((y + sy) * w + xx + sx) * 4, j = y * sw + xx; inp[j] = src[k] / 255; inp[pl + j] = src[k+1] / 255; inp[2 * pl + j] = src[k+2] / 255; }
+    const res = await S.s.run({ [S.s.inputNames[0]]: new ortMod.Tensor('float32', inp, [1, 3, sh, sw]) });
+    const o = res[S.s.outputNames[0]], od = o.data, ow = o.dims[3], oh = o.dims[2], opl = ow * oh;
+    const cx0 = (tx - sx) * x, cy0 = (ty - sy) * x, cw = (Math.min(w, tx + TS) - tx) * x, ch = (Math.min(h, ty + TS) - ty) * x;
+    for (let y = 0; y < ch; y++) for (let xx = 0; xx < cw; xx++) {
+      const s = (cy0 + y) * ow + cx0 + xx, d = ((ty * x + y) * NW + tx * x + xx) * 4;
+      out[d] = od[s] * 255; out[d+1] = od[opl + s] * 255; out[d+2] = od[2 * opl + s] * 255; out[d+3] = 255;
+    }
+    o.dispose?.();
+    done++; const el = (performance.now() - t0) / 1000, left = Math.round(el / done * (tiles - done));
+    prog(p0 + (p1 - p0) * done / tiles, `${label}: bloque ${done} de ${tiles}${done > 1 ? ` · quedan ~${left < 60 ? left + ' s' : Math.ceil(left / 60) + ' min'}` : ''}${S.gpu ? '' : ' · sin GPU, va más lento'}`);
+    await tick();
+  }
+  return out;
+}
+$('upBtn').onclick = async () => {
+  const f = upX;
+  if (Math.max(W, H) * f > MAXSIDE) return toast(`El resultado pasaría de ${MAXSIDE}px. Usa ×2 o recorta la imagen antes.`);
+  if (eng === 'classic') return job('Ampliando…', () => { push(); const nb = sharpen(stepScale(base, W * f, H * f), 0.5), nm = readMask(stepScale(maskCanvas(mask, W, H), W * f, H * f)); setImage(nb, binarizeIfBinary(mask, nm)); applyZoom(); toast(`Listo: ${W}×${H} px.`); });
+  try {
+    busy(true, `Mejorando con ${ENG[eng].name} ×${f}…`, 'Cargando el motor…');
+    const S = await getSession(eng);
+    let cw = W, ch = H, data = baseData.data;
+    const passes = S.x >= f ? 1 : Math.round(Math.log(f) / Math.log(S.x));
+    for (let p = 0; p < passes; p++) {
+      if (Math.max(cw, ch) * S.x > MAXSIDE * 1.01 + S.x) throw new Error('la imagen quedaría demasiado grande');
+      data = await runTiles(S, data, cw, ch, passes > 1 ? `Pasada ${p + 1} de ${passes}` : 'Mejorando', 0.3 + 0.7 * p / passes, 0.3 + 0.7 * (p + 1) / passes);
+      cw *= S.x; ch *= S.x;
+    }
+    let c = mk(cw, ch); ctx2(c).putImageData(new ImageData(data, cw, ch), 0, 0);
+    const NW = W * f, NH = H * f; if (cw !== NW) c = stepScale(c, NW, NH);
+    push();
+    setImage(c, binarizeIfBinary(mask, readMask(stepScale(maskCanvas(mask, W, H), NW, NH))));
+    busy(false); applyZoom(); toast(`Listo con ${ENG[eng].name}: ${NW}×${NH} px. Compara con Antes / Después.`, 6000);
+  } catch (err) { console.error(err); busy(false); toast('No se pudo mejorar (' + (err.message || err) + '). Prueba el motor “WhatsApp y logos” o “Sin IA”.', 8000); }
+};
 
 /* ---------- fondo ---------- */
 async function removeBgAI() {
